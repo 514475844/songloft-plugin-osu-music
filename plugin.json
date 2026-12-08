@@ -20,7 +20,7 @@
     "inter-plugin"
   ],
   "updateUrl": "https://raw.githubusercontent.com/514475844/songloft-plugin-osu-music/main/plugin.json",
-  "download_url": "https://github.com/514475844/songloft-plugin-osu-music/releases/download/v2026.11.21.10/v2026.12.08.1/v2026.12.08.2/osu-music.jsplugin.zip",
+  "download_url": "https://github.com/514475844/songloft-plugin-osu-music/releases/download/v2026.12.08.2/osu-music.jsplugin.zip",
   "entryHash": "0b4158b323f78743882e212b27af439f91dd826749c358e98630737a6695f441",
   "zipHash": "f1f2dca8e2ca0ce7217a5e795778eb8f67f467b150bba86296d0f1b316288e07"
 }
