@@ -3,8 +3,7 @@
 import { jsonResponse, createRouter, createMusicUrlHandler, type RouteHandler } from '@songloft/plugin-sdk';
 import {
   searchBeatmaps,
-  getSetById,
-  parseSetId,
+  extractFromUrl,
   type OsuSet,
 } from './search';
 import { downloadAndExtract } from './downloader';
@@ -79,10 +78,9 @@ router.post('/api/search', (async (req) => {
 router.post('/api/extract', (async (req) => {
   const body = JSON.parse(String(req.body || '{}'));
   const url = String(body.url || '').trim();
-  const id = parseSetId(url);
-  if (!id) return jsonResponse({ error: '无法从链接中识别谱面集 ID' }, 400);
   try {
-    const set = await getSetById(id);
+    const { id, set } = await extractFromUrl(url);
+    if (!id) return jsonResponse({ error: '无法从链接中识别谱面集 ID' }, 400);
     if (!set) return jsonResponse({ error: '找不到该谱面集，或页面结构变化' }, 404);
     return jsonResponse({ set });
   } catch (e) {

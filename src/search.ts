@@ -188,7 +188,7 @@ export async function getSetById(id: number): Promise<OsuSet | null> {
   return null;
 }
 
-/** 从用户粘贴的 osu 链接里解析出谱面集 id */
+/** 从用户粘贴的 osu 链接里解析出 ID（/b/ 短链返回的是 beatmap ID） */
 export function parseSetId(input: string): number | null {
   const s = (input || '').trim();
   let m = s.match(/beatmapsets\/(\d+)/);
@@ -201,9 +201,31 @@ export function parseSetId(input: string): number | null {
   return null;
 }
 
+/** /b/123 是 beatmap ID，不是谱面集 ID：跟随重定向拿真实谱面集 ID */
+async function resolveSetId(input: string): Promise<number | null> {
+  const s = (input || '').trim();
+  if (/\/b\/\d+/.test(s) && !/beatmapsets\//.test(s)) {
+    try {
+      const resp = await fetch(`${OSU_BASE}/b/${s.match(/\/b\/(\d+)/)![1]}`, {
+        headers: { 'User-Agent': UA }, redirect: 'follow',
+      });
+      const final = String(resp.url || '');
+      const m = final.match(/beatmapsets\/(\d+)/);
+      if (m) return Number(m[1]);
+      // 页面没有重定向时，从 embedded JSON 里取谱面集 id
+      const html = await resp.text();
+      const em = html.match(/"beatmapset"\s*:\s*\{[^}]*?"id"\s*:\s*(\d+)/);
+      if (em) return Number(em[1]);
+    } catch {
+      // 解析失败时回退为把 beatmap ID 当谱面集 ID（旧行为）
+    }
+  }
+  return parseSetId(s);
+}
+
 /** 从谱面页面 URL 提取（用于 URL 导入模式） */
 export async function extractFromUrl(input: string): Promise<{ set?: OsuSet; id: number | null }> {
-  const id = parseSetId(input);
+  const id = await resolveSetId(input);
   if (!id) return { id: null };
   const set = await getSetById(id);
   return { id, set: set || undefined };
