@@ -224,7 +224,7 @@
   function refreshAccount() {
     api('/api/account/status').then(function (j) {
       $('account-status').textContent = j.logged_in ? '已配置 Cookie，可以下载。' : '未配置 Cookie，搜索可用、下载不可用。';
-      $('account-mini').textContent = j.logged_in ? '已登录' : '未登录';
+      var _am = $('account-mini'); _am.textContent = j.logged_in ? '已登录' : '未登录'; _am.classList.toggle('online', !!j.logged_in); _am.classList.toggle('offline', !j.logged_in);
     }).catch(function () {});
   }
 
