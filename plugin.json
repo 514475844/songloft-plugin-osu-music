@@ -1,14 +1,14 @@
 {
   "$schema": "https://raw.githubusercontent.com/songloft-org/plugin-toolchain/main/schemas/plugin.schema.json",
   "name": "OSU音乐",
-  "version": "2026.12.14.1",
+  "version": "2026.12.17.1",
   "description": "搜索 osu! 谱面，下载 osz 自动解压只留歌曲、导入曲库与歌单，支持歌手/歌名命名、统一转 MP3。Cookie 由使用者自行填写，不内置任何账号。",
   "author": "514475844",
   "homepage": "https://github.com/514475844/songloft-plugin-osu-music",
   "license": "Apache-2.0",
-  "icon": "icon.svg",
+  "icon": "icon.5fb624f0.svg",
   "entryPath": "osu-music",
-  "main": "main.js",
+  "main": "main.jsc",
   "minHostVersion": "2.0.0",
   "permissions": [
     "storage",
@@ -20,7 +20,7 @@
     "inter-plugin"
   ],
   "updateUrl": "https://raw.githubusercontent.com/514475844/songloft-plugin-osu-music/main/plugin.json",
-  "download_url": "https://github.com/514475844/songloft-plugin-osu-music/releases/download/v2026.12.14.1/osu-music.jsplugin.zip",
+  "download_url": "https://github.com/514475844/songloft-plugin-osu-music/releases/download/v2026.12.17.1/osu-music.jsplugin.zip",
   "entryHash": "0b4158b323f78743882e212b27af439f91dd826749c358e98630737a6695f441",
-  "zipHash": "f1f2dca8e2ca0ce7217a5e795778eb8f67f467b150bba86296d0f1b316288e07"
+  "zipHash": "53db40e43ca620793c629e2fe77504bec64b381248092a656bed36314e676c1b"
 }

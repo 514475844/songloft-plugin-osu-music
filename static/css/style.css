@@ -139,7 +139,7 @@ select option { background: #0e162d; color: var(--text); }
 .tag { font: 700 12px/1.4 var(--mono); padding: 3px 9px; border-radius: 10px; background: var(--chip); color: var(--cyan); border: 1px solid rgba(62,230,255,.25); }
 .tag.gray { color: var(--dim); background: rgba(125,165,255,.06); border-color: var(--stroke); }
 .item-actions { display: flex; flex-direction: column; gap: 6px; justify-content: center; }
-.item-actions .btn { padding: 6px 10px; font-size: 12.5px; }
+.item-actions .btn { padding: 7px 11px; font-size: 13.5px; }
 .preview { margin-top: 12px; padding: 11px; background: rgba(6,12,28,.7); border: 1px solid var(--stroke); border-radius: 10px; }
 .toast {
   position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%);
